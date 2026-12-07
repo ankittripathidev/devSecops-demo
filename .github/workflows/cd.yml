@@ -23,6 +23,14 @@ jobs:
       - name: Copy Example env to Main env
         run: cp .env.example .env
 
+      # Install Docker
+      - name: Install Docker & Docker Compose
+        run: |
+          sudo apt update -y
+          sudo apt install docker.io && docker-compose-v2 -y
+          sudo usermod -aG docker ubuntu
+          sudo newgrp docker
+
       # Step 3: DockerHub Login
       - name: Docker Login
         uses: docker/login-action@v4
