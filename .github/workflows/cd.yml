@@ -19,9 +19,11 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v7
 
+
       # Step 2: Setup Environment
       - name: Copy Example env to Main env
         run: cp .env.example .env
+
 
       # Step 3: DockerHub Login
       - name: Docker Login
@@ -29,6 +31,7 @@ jobs:
         with:
           username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+
 
       # Step 4: Deploy Application
       - name: Deploy with Docker Compose
