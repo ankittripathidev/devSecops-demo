@@ -126,9 +126,9 @@ jobs:
   # JOB 3: DEPLOY
   # ==========================================
   # deploy:
-    # name: Deploy Application
-    # needs:
-      # - frontend-build
-      # - backend-build
-    # uses: ./.github/workflows/cd.yml
-    # secrets: inherit
+    name: Deploy Application
+    needs:
+      - frontend-build
+      - backend-build
+    uses: ./.github/workflows/cd.yml
+    secrets: inherit
