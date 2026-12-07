@@ -120,13 +120,13 @@ jobs:
           push: true
           tags: ${{ vars.DOCKERHUB_USERNAME }}/devboard-backend:latest
 
-    # ==========================================
-    # JOB 3: DEPLOY
-    # ==========================================
-    deploy:
+  # ==========================================
+  # JOB 3: DEPLOY
+  # ==========================================
+  deploy:
     name: Deploy Application
     needs:
       - frontend-build
       - backend-build
     uses: ./.github/workflows/cd.yml
-    # secrets: inherit
+    secrets: inherit
