@@ -30,6 +30,7 @@ jobs:
           sudo apt install docker.io docker-compose-v2 -y
           sudo systemctl enable --now docker
           sudo usermod -aG docker ubuntu
+          newgrp docker
 
       # Step 3: DockerHub Login
       - name: Docker Login
