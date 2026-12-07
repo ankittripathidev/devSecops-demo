@@ -27,9 +27,9 @@ jobs:
       - name: Install Docker & Docker Compose
         run: |
           sudo apt update -y
-          sudo apt install docker.io && docker-compose-v2 -y
+          sudo apt install docker.io docker-compose-v2 -y
+          sudo systemctl enable --now docker
           sudo usermod -aG docker ubuntu
-          sudo newgrp docker
 
       # Step 3: DockerHub Login
       - name: Docker Login
