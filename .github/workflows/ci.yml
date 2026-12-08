@@ -3,13 +3,19 @@
 # ===============================================================================
 
 # Workflow Name
-name: CI
+name: CI - (Environment Variable)
 
 # Triggers On
 on:
   push:
     branches:
-      - advanced
+      - advanced-new
+
+# Global Environment Variables
+env:
+  DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
+  FRONTEND_IMAGE: dev-frontend
+  BACKEND_IMAGE: dev-backend
 
 # Jobs
 jobs:
@@ -50,7 +56,7 @@ jobs:
       - name: Docker Login
         uses: docker/login-action@v4
         with:
-          username: ${{ vars.DOCKERHUB_USERNAME }}
+          username: ${{ env.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       # Docker Build & Push
@@ -59,7 +65,7 @@ jobs:
         with:
           context: ./frontend
           push: true
-          tags: ${{ vars.DOCKERHUB_USERNAME }}/dev-frontend:latest
+          tags: ${{ env.DOCKERHUB_USERNAME }}/${{ env.FRONTEND_IMAGE }}:latest
 
   # ==========================================
   # JOB 2: BACKEND BUILD
@@ -109,7 +115,7 @@ jobs:
       - name: Docker Login
         uses: docker/login-action@v4
         with:
-          username: ${{ vars.DOCKERHUB_USERNAME }}
+          username: ${{ env.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       # Docker Build & Push
@@ -118,7 +124,7 @@ jobs:
         with:
           context: ./backend
           push: true
-          tags: ${{ vars.DOCKERHUB_USERNAME }}/dev-backend:latest
+          tags: ${{ env.DOCKERHUB_USERNAME }}/${{ env.BACKEND_IMAGE }}:latest
 
   # ==========================================
   # JOB 3: DEPLOY
