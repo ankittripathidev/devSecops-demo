@@ -9,7 +9,7 @@ name: CI (Matrix-Workflow) with Environment Variable
 on:
   push:
     branches:
-      - feature/matrix-docker-build
+      - feature/matrix-docker-build-new
 
 # Global Environment Variables
 env:
