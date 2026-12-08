@@ -2,12 +2,18 @@ name: Schedule-Demo Workflow
 
 on:
   schedule:
-    - cron: "*/5 * * *  *"
+    # Runs at minute 0, 6, 12, 18, 24, 30, 36, 42, 48, and 54 of every hour
+    - cron: '*/6 * * * *'
+  
+  # Optional: Allows you to trigger the workflow manually from the Actions tab
+  workflow_dispatch:
 
 jobs:
-  birthday-wish:
+  scheduled-job:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Bithday Wish
-        run: Happy Bithday to you
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run script or command
+        run: echo "Executed at $(date)"
