@@ -14,6 +14,7 @@ on:
 # Global Environment Variables
 env:
   DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
+  DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
   FRONTEND_IMAGE: dev-frontend
   BACKEND_IMAGE: dev-backend
 
@@ -57,7 +58,7 @@ jobs:
         uses: docker/login-action@v4
         with:
           username: ${{ env.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          password: ${{ env.DOCKERHUB_TOKEN }}
 
       # Docker Build & Push
       - name: Docker Build and Push
@@ -116,7 +117,7 @@ jobs:
         uses: docker/login-action@v4
         with:
           username: ${{ env.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          password: ${{ env.DOCKERHUB_TOKEN }}
 
       # Docker Build & Push
       - name: Docker Build and Push
